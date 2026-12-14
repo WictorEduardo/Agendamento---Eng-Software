@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendamento de Consultas</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { margin-bottom: 30px; display: flex; flex-direction: column; max-width: 400px; gap: 10px; }
+        input, button { padding: 8px; }
+        table { border-collapse: collapse; width: 100%; max-width: 800px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        .msg { padding: 10px; margin-bottom: 15px; border: 1px solid #333; max-width: 380px; }
+    </style>
+</head>
+<body>
+    <h2>Sistema de Agendamento Médico</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="msg">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="paciente" placeholder="Nome do Paciente" required>
+        <input type="text" name="medico" placeholder="Nome do Médico" required>
+        <input type="text" name="especialidade" placeholder="Especialidade" required>
+        <input type="date" name="data" required>
+        <input type="time" name="horario" required>
+        <button type="submit">Agendar Consulta</button>
+    </form>
+
+    <h3>Consultas Agendadas</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Paciente</th>
+                <th>Médico</th>
+                <th>Especialidade</th>
+                <th>Data</th>
+                <th>Horário</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in consultas %}
+            <tr>
+                <td>{{ c.paciente }}</td>
+                <td>{{ c.medico }}</td>
+                <td>{{ c.especialidade }}</td>
+                <td>{{ c.data|date:"d/m/Y" }}</td>
+                <td>{{ c.horario|time:"H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Nenhuma consulta cadastrada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
